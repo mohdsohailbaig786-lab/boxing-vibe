@@ -1,52 +1,75 @@
-# Boxing Vibe — Sohail
+# Boxing Vibe — Army Fight Night
 
-Phone-first, single-player 3D exhibition boxing by Sohail, Hyderabad. This milestone continues the earlier 45-second playable round and replaces primitive fighters with textured human models from the owner's Avtaar Characters collection.
+SOHAIL / HYDERABAD. Phone-first 3D boxing exhibition.
 
-## Play
+Play: https://mohdsohailbaig786-lab.github.io/boxing-vibe/
 
-Open the GitHub Pages deployment for this repository, or serve this directory over HTTP. No install or build step. Internet is required for the pinned Three.js runtime and owner texture PNGs.
+## Army milestone — 2027-01-01
 
-- **Step** toggles inside/outside punching range. **Guard** lasts 0.85 seconds.
-- **Jab** and **Cross** consume stamina; recover between combinations.
-- Counter the opponent's visible wind-up. Win on points after 45 seconds or by knockout.
-- Rematch, local best score, synthesized bell/impact sounds and mute are included.
-- Keyboard: A step, S guard, J jab, K cross. Touch controls are split for two thumbs.
+Desert vs Winter replaces the historical roster. Original textured army head/helmet/hood regions are retained from the owner's Avtaar Army models. Tactical body equipment is omitted. Athletic bodies, shorts, padded gloves, wrist wraps and shoes are code-built boxing adaptations, NOT the untouched full original army bodies. There are 13 runtime joints per fighter; this is a procedural rig, not a scanned athlete or authored motion-capture rig. Mask/goggles remain part of the winter identity.
 
-## Human fighters and animation
+- Jab, cross, hook, uppercut, block, weave, range step, linked-hit combo bonus, charged heavy punch.
+- Punch load, fast extension, contact, follow-through and recovery; damage, thud, flash and camera shake are resolved at the configured contact phase, not the button press.
+- High, long and shell guard presentations; planted punch feet, movement-driven legs, head/torso recoil and an approximately 1.1-second knockdown before the result overlay.
+- Up to three 45-second rounds; first to two round wins. Each round resets health and stamina. Drawn rounds give neither fighter a win; tied match totals are a draw. Round results, next round and rematch screens.
+- Rookie / Contender / Veteran changes AI attack frequency. AI is deliberately lightweight, not a strategic boxing simulation.
+- Health, stamina, round wins, score, heavy charge (100 unlocks), local best score.
+- Bright textured canvas, four rope levels, padded corners, arena lights, seating tiers and 192 visible crowd bodies plus heads; crowd rises/bobs on bell and strong impacts. Crowd is instanced low-poly geometry, not full animated humans.
+- Synthesized bell, whoosh, impact and crowd noise, with mute. Audio starts only after Start bout.
 
-The final active roster is **Tüccar** (blue corner) and **Sultan** (red corner). Both GLBs retain their original embedded skin/clothing textures. Runtime code creates 13-joint skeletons, position-based skin weights and skinned meshes. Shoulder, elbow, wrist, spine and head transforms animate guard, jab, cross and hit recoil; the knocked-out fighter falls to the canvas. There are no primitive stand-in bodies.
+## Controls
 
-These are automatically weighted historical human bases, not hand-authored modern boxing scans. Clothing/shoulder deformation and the Sultan's costume accessories are limitations. The earlier archer/blacksmith test GLBs remain in the repository but are not loaded by the game. Next quality steps are manual weight cleanup, dedicated boxing clothing, footwork/IK and polished animation transitions; this slice is not a full boxing simulator or multiplayer game.
+Phone: left thumb Step in/out, Block, Weave, Heavy; right thumb Jab, Cross, Hook, Uppercut. Block and weave are timed actions, not holds. Alternate landed punch types within 1.15 seconds to build a combo; 3+ links receive bonus damage. Heavy requires full charge and stamina. Stamina recovers automatically. Step toggles range rather than free movement.
 
-## Arena and mobile rendering
+Keyboard: A step, S block, D weave, J jab, K cross, H hook, U uppercut, Space heavy. Difficulty is chosen before a match (unlocked again at rematch); stance can change during play.
 
-Four cylindrical ropes per side, padded corner posts, branded cloth canvas, 192 instanced crowd silhouettes, overhead light panels, warm/cool spotlights, ACES tone mapping, contact-shadow cards and a ringside camera. Original owner textures are downsampled to 512px for ring materials. Character maps keep their source textures.
+## Sources, permissions and dates
 
-Redmi 8-oriented defaults: DPR capped at 1; antialiasing off; low-power preference; medium shader precision; 30fps render target; no expensive realtime shadow maps, bloom or postprocessing; low-resolution procedural ring geometry; instanced crowd. Actual framerate depends on hardware/browser. A physical Redmi 8 was not available for validation.
+Checked / adapted 2027-01-01. No attribution is required for CC0 art; commercial use is permitted. This source log records provenance, not an in-game credit requirement.
 
-The page runs an immediate WebGL readPixels grid test and displays non-black sample count. window.pixelCheck records samples, resolution and DPR; window.rigInfo records fighter/bone/vertex counts. A non-black canvas alone is not proof of correct models: inspect the rendered fighters too. Phone-sized browser previews have shown both textured humans and non-black pixels (43/49 samples, DPR 1); gameplay, final deployment and rematch should also be checked on the live build.
+### Current army models — CC0
+Owner library and its source/license table:
+https://github.com/mohdsohailbaig786-lab/avtaar-army
+https://mohdsohailbaig786-lab.github.io/avtaar-army/
 
-## Sources, ownership and licenses
+- Desert: https://mint.gg/free-3d-models/army-soldier-in-desert-camouflage
+  Runtime: https://mohdsohailbaig786-lab.github.io/avtaar-army/models/army-soldier-in-desert-camouflage.glb
+- Winter: https://mint.gg/free-3d-models/soldier-in-snow-camouflage
+  Runtime: https://mohdsohailbaig786-lab.github.io/avtaar-army/models/soldier-in-snow-camouflage.glb
 
-Source/license review date: **2027-01-01**.
+Both Mint asset pages identify CC0, no-credit, commercial reuse. The owner library's original camouflage/material code is CC0. Shorts use a deterministic adaptation of its Desert and Winter palettes. Original army head material maps remain on their source geometry; boxing body geometry and kit are newly generated. The library hosts the model bytes, so the game currently depends on its public availability.
 
-| Used material | Source | Rights |
-|---|---|---|
-| Tüccar, tuccar.glb, original embedded textures | [Owner character gallery](https://github.com/mohdsohailbaig786-lab/avtaar-characters); [Mint Turkish Man in Traditional Dress](https://mint.gg/free-3d-models/turkish-man-in-traditional-dress) | CC0 1.0 Universal; commercial use, modification and redistribution allowed; no credit required |
-| Sultan, sultan.glb, original embedded textures | [Mint Ottoman Sultan Character](https://mint.gg/free-3d-models/ottoman-sultan-character) via the same owner gallery | CC0 1.0 Universal; commercial use, modification and redistribution allowed; no credit required |
-| cream-cotton.png (canvas), slate-hide.png (gloves and pads), brushed-steel.png (posts) | [Owner's Avtaar Textures](https://github.com/mohdsohailbaig786-lab/avtaar-textures/tree/d11e30b9f3e8797328b9bc10a154b7030d1be4b4/textures) | Original code-generated creations belonging to the owner, used with the owner's explicit permission. The source repo does not publish a blanket CC0 dedication; this project does not change its license. No third-party texture packs used. |
-| Archived, inactive okcu.glb / demirci.glb | [Mint archer](https://mint.gg/free-3d-models/medieval-archer-character), [Mint blacksmith](https://mint.gg/free-3d-models/medieval-blacksmith-character) via owner gallery | CC0 1.0 Universal |
-| Ring geometry, contact-shadow gradient, glove geometry, UI and synthesized audio | Original code for this project | No purchased art, sound samples or external fonts |
-| Three.js 0.160.1 and GLTFLoader | [Three.js](https://github.com/mrdoob/three.js/tree/r160), pinned runtime from unpkg | MIT software license, not an art-asset license |
+### Owner original surface textures
+https://github.com/mohdsohailbaig786-lab/avtaar-textures
 
-[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) does not provide exclusive ownership or clear separate trademark/personality rights. No visible model credit is required. Source notes here document provenance, not a gameplay attribution requirement. Owner-authorized textures must not be misrepresented as independently published CC0 assets.
+cream-cotton.png (canvas), slate-hide.png (leather/gloves/pads), brushed-steel.png (posts). These are the owner's original code-created textures, expressly authorized by the owner for this game. No unrelated replacement texture pack is used. Canvas branding is an original overlay. Do not infer a new third-party license from filenames.
 
-### Three.js MIT notice
+### Legacy assets
+The unused historical GLBs remain in repository history/root but are not loaded by this build. Their earlier source library is https://github.com/mohdsohailbaig786-lab/avtaar-characters (Mint CC0). No historic characters remain in the current fight roster.
 
-Copyright © 2010-2023 three.js authors
+## Reference study (no copied assets, animation files or game code)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+- Fight Night Champion gameplay: https://www.youtube.com/watch?v=SpKIUUU_QXE (01:30–04:00): anticipation/contact/recovery, planted strikes, recoil, bright ring / darker audience and contact-timed thuds/shake.
+- Real Boxing 2: https://www.youtube.com/watch?v=O949PCZbFEg (00:35–02:50): fast linked punches, head recoil, compact HUD; music can be creator overlay.
+- Boxing Star: https://www.youtube.com/watch?v=k8ZuN7Cu_M0 (00:30–02:40): readable exaggerated wind-up/flash/stagger and special meter.
+- Official mechanics: https://support.vividgames.com/rb2/gameplay/103.html?setPlatform=4 and https://www.433.co.kr/boxingstar
+
+Only general design observations informed original timing/code. This is not a clone and makes no claim to match these games' realism.
+
+## Low-end rendering and checks
+
+DPR capped at 1; antialiasing off; low-power WebGL; mediump; 30 fps cap; no realtime shadow maps or postprocessing passes. Instanced audience and contact-shadow decals. External models total approximately 4.7 MB plus textures/runtime. Initial loading depends on network/cache; loading button remains disabled until models finish. Renderer/model failure is reported on screen.
+
+The running game samples a 7×7 grid with WebGL readPixels every two seconds and displays non-black count, DPR and rig size. This is a coarse render smoke test, not proof of anatomy, visual quality or frame rate. preserveDrawingBuffer is enabled for reliable sampling. Actual Redmi 8 hardware has NOT been benchmarked; no guaranteed fps claim. Browser testing covers asset loading, control/HUD changes, knockout and round transitions. Private-page screenshot protection can hide WebGL in automation captures; that is not independent visual proof of the live scene.
+
+## Runtime license (not an art asset)
+
+Three.js 0.170.0 / GLTFLoader, self-hosted by the owner army library, MIT. MIT requires preserving the software notice, unlike CC0 artwork. Source: https://github.com/mrdoob/three.js/tree/r170
+
+Copyright © 2010-2024 Three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
