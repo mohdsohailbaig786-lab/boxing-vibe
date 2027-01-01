@@ -22,3 +22,16 @@ Existing cream-cotton, slate-hide and brushed-steel surface textures remain from
 
 ## Verification limits
 Browser interaction tests exercised phone/landscape layout, joystick advance, combinations, damage, knockdown count and recovery. The automation screenshot path returned a black WebGL rectangle, so final rendered fighter/arena pixels could not be visually certified in that session. Do not treat render telemetry as a passed visual pixel test. Real athlete likenesses, authored motion capture, walkouts/robes and a complete foul/judging rules engine are not implemented.
+
+## Original texture provenance and runtime license
+The owner's original code-created cream-cotton, slate-hide and brushed-steel textures remain in use, authorized for this game: https://github.com/mohdsohailbaig786-lab/avtaar-textures . No replacement third-party texture pack is used.
+
+Three.js r170 and GLTFLoader are self-hosted by the owner library; MIT license, https://github.com/mrdoob/three.js/tree/r170 .
+
+Copyright © 2010-2024 Three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
